@@ -17,7 +17,6 @@
         }
     </script>
     <style>
-        /* Tùy chỉnh thanh cuộn & hiệu ứng toggle */
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-thumb { background-color: #334155; border-radius: 4px; }
         .toggle-checkbox:checked { right: 0; border-color: #22c55e; }
@@ -29,9 +28,10 @@
     <!-- Header Dashboard -->
     <header class="border-b border-slate-800 bg-slate-900 sticky top-0 z-50">
         <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-            <a href="index.html" class="flex items-center space-x-3 shrink-0">
-                <img src="logo.png" alt="Davis Agent Logo" class="h-8 w-auto object-contain rounded-lg">
-                <span class="text-lg font-bold text-white">Davis Agent Workspace</span>
+            <a href="index.html" class="flex items-center shrink-0">
+                <div class="p-1 bg-slate-900/90 rounded-xl border border-slate-700/60 shadow-lg shadow-black/30 overflow-hidden flex items-center justify-center">
+                    <img src="logo.png" alt="Davis Agent Logo" class="h-8 w-auto object-contain rounded-lg">
+                </div>
             </a>
             <div class="flex items-center space-x-4">
                 <!-- Thông tin Creator (TikTok Scope: user.info.basic) -->
@@ -39,7 +39,7 @@
                     <img src="https://ui-avatars.com/api/?name=TikTok+User&background=fe2c55&color=fff" class="w-6 h-6 rounded-full mr-2" alt="Avatar">
                     <span class="text-sm font-medium text-slate-300">@davis_creator</span>
                 </div>
-                <button id="btn-login" class="px-4 py-1.5 bg-tiktok text-white text-sm font-semibold rounded-lg hover:bg-tiktok/90 transition shadow-lg shadow-tiktok/20" onclick="simulateLogin()">
+                <button id="btn-login" class="px-4 py-2 bg-tiktok text-white text-sm font-semibold rounded-xl hover:bg-tiktok/90 transition shadow-lg shadow-tiktok/20" onclick="simulateLogin()">
                     <i class="fa-brands fa-tiktok mr-1"></i> Connect TikTok
                 </button>
             </div>
@@ -55,20 +55,38 @@
         </div>
 
         <form id="post-form" class="space-y-6 opacity-50 pointer-events-none transition-opacity duration-300">
+            
             <!-- Alert yêu cầu đăng nhập -->
             <div id="login-alert" class="bg-amber-500/10 border border-amber-500/50 text-amber-400 p-4 rounded-xl text-sm flex items-center">
                 <i class="fa-solid fa-triangle-exclamation mr-3 text-lg"></i>
                 Vui lòng kết nối tài khoản TikTok (Login Kit) trước khi tải lên video.
             </div>
 
-            <!-- Khối 1: Upload Video (TikTok Scope: video.upload) -->
+            <!-- Khối 1: Upload Video (CẢI TIẾN THỜI GIAN THỰC) -->
             <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800">
                 <h2 class="text-lg font-semibold text-white mb-4">1. Media Upload</h2>
-                <div class="border-2 border-dashed border-slate-700 rounded-xl p-8 text-center hover:border-brand-500 transition cursor-pointer">
-                    <i class="fa-solid fa-cloud-arrow-up text-4xl text-slate-500 mb-3"></i>
-                    <p class="text-sm text-slate-400">Kéo thả video vào đây hoặc <span class="text-brand-500">nhấn để chọn file</span></p>
-                    <p class="text-xs text-slate-500 mt-2">MP4, WebM (Tối đa 50MB cho bản Demo)</p>
-                    <input type="file" accept="video/mp4,video/webm" class="hidden">
+                
+                <div id="drop-zone" onclick="document.getElementById('video-input').click()" 
+                     class="border-2 border-dashed border-slate-700 hover:border-brand-500 rounded-xl p-8 text-center transition-all cursor-pointer bg-slate-950/40">
+                    
+                    <!-- Trạng thái MẶC ĐỊNH (Chưa chọn file) -->
+                    <div id="upload-placeholder">
+                        <i class="fa-solid fa-cloud-arrow-up text-4xl text-slate-500 mb-3"></i>
+                        <p class="text-sm text-slate-400">Kéo thả video vào đây hoặc <span class="text-brand-500 font-semibold">nhấn để chọn file</span></p>
+                        <p class="text-xs text-slate-500 mt-2">MP4, WebM (Tối đa 50MB)</p>
+                    </div>
+
+                    <!-- Trạng thái ĐÃ CHỌN FILE -->
+                    <div id="file-preview-container" class="hidden flex-col items-center justify-center">
+                        <div class="w-12 h-12 rounded-full bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-xl mb-2">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <p id="file-name" class="text-sm font-bold text-white">video_demo.mp4</p>
+                        <p id="file-size" class="text-xs text-slate-400 mt-1">12.5 MB • Ready for TikTok Upload</p>
+                        <span class="mt-3 text-xs text-brand-500 underline hover:text-brand-400">Bấm để đổi file khác</span>
+                    </div>
+
+                    <input type="file" id="video-input" accept="video/mp4,video/webm" class="hidden" onchange="handleFileSelect(event)">
                 </div>
             </div>
 
@@ -79,7 +97,7 @@
                 <!-- Caption -->
                 <div>
                     <label class="block text-sm font-medium text-slate-300 mb-2">Mô tả video (Caption & Hashtags)</label>
-                    <textarea rows="3" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-sm text-slate-200 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500" placeholder="Viết gì đó về video của bạn... #DavisAgent #Automation"></textarea>
+                    <textarea rows="3" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-sm text-slate-200 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500" placeholder="Viết gì đó về video của bạn... #DavisAgent #TikTokAPI"></textarea>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -126,7 +144,7 @@
                     </div>
                 </div>
 
-                <!-- Commercial Content (Bắt buộc theo yêu cầu review) -->
+                <!-- Commercial Content -->
                 <div class="pt-4 border-t border-slate-800">
                     <div class="flex items-center justify-between">
                         <div>
@@ -161,6 +179,7 @@
         </div>
     </div>
 
+    <!-- Script Xử Lý Giao Diện linh hoạt -->
     <script>
         function showToast(title, message) {
             const toast = document.getElementById('toast-notification');
@@ -183,7 +202,6 @@
             const left = (screen.width / 2) - (width / 2);
             const top = (screen.height / 2) - (height / 2);
             
-            // Mở cửa sổ popup oauth.html
             window.open(
                 'oauth.html', 
                 'TikTokOAuth', 
@@ -191,7 +209,7 @@
             );
         }
 
-        // 2. Lắng nghe sự kiện người dùng bấm "Authorize" từ cửa sổ Popup
+        // 2. Lắng nghe sự kiện người dùng bấm "Authorize" từ Popup
         window.addEventListener('message', function(event) {
             if (event.data === 'TIKTOK_AUTH_SUCCESS') {
                 const btnLogin = document.getElementById('btn-login');
@@ -200,17 +218,61 @@
                 document.getElementById('creator-info').classList.remove('hidden');
                 document.getElementById('creator-info').classList.add('flex');
                 
-                // Mở khóa Form đăng bài
                 const form = document.getElementById('post-form');
                 form.classList.remove('opacity-50', 'pointer-events-none');
                 document.getElementById('login-alert').classList.add('hidden');
                 
-                // Bật Toast thành công
                 showToast("TikTok OAuth 2.0 Success", "Scopes granted: user.info.basic, video.upload, video.publish");
             }
         });
 
-        // 3. Giả lập đăng bài
+        // 3. Xử lý File Upload (Nhấn chọn file hoặc Drag & Drop)
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                displayFileDetails(file);
+            }
+        }
+
+        function displayFileDetails(file) {
+            document.getElementById('upload-placeholder').classList.add('hidden');
+            
+            const preview = document.getElementById('file-preview-container');
+            preview.classList.remove('hidden');
+            preview.classList.add('flex');
+
+            document.getElementById('file-name').innerText = file.name;
+            const sizeMB = (file.size / (1024 * 1024)).toFixed(1);
+            document.getElementById('file-size').innerText = `${sizeMB} MB • Ready for TikTok Upload`;
+            
+            showToast("Video Loaded", `${file.name} is selected.`);
+        }
+
+        // Bắt sự kiện Kéo thả (Drag and Drop)
+        const dropZone = document.getElementById('drop-zone');
+        if (dropZone) {
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                dropZone.addEventListener(eventName, (e) => { e.preventDefault(); e.stopPropagation(); }, false);
+            });
+
+            ['dragenter', 'dragover'].forEach(eventName => {
+                dropZone.addEventListener(eventName, () => dropZone.classList.add('border-brand-500', 'bg-brand-500/10'), false);
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                dropZone.addEventListener(eventName, () => dropZone.classList.remove('border-brand-500', 'bg-brand-500/10'), false);
+            });
+
+            dropZone.addEventListener('drop', (e) => {
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    document.getElementById('video-input').files = files;
+                    displayFileDetails(files[0]);
+                }
+            });
+        }
+
+        // 4. Giả lập đăng bài
         function simulatePosting() {
             showToast("Publishing Content...", "Uploading video payload to TikTok Sandbox API");
             setTimeout(() => {
