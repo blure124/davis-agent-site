@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Davis AI Agent</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: { brand: { 500: '#22c55e', 600: '#16a34a' }, tiktok: '#fe2c55' }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Tùy chỉnh thanh cuộn & hiệu ứng toggle */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-thumb { background-color: #334155; border-radius: 4px; }
+        .toggle-checkbox:checked { right: 0; border-color: #22c55e; }
+        .toggle-checkbox:checked + .toggle-label { background-color: #22c55e; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Header Dashboard -->
+    <header class="border-b border-slate-800 bg-slate-900 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <a href="index.html" class="flex items-center space-x-3 shrink-0">
+                <img src="logo.png" alt="Davis Agent Logo" class="h-8 w-auto object-contain rounded-lg">
+                <span class="text-lg font-bold text-white">Davis Agent Workspace</span>
+            </a>
+            <div class="flex items-center space-x-4">
+                <!-- Thông tin Creator (TikTok Scope: user.info.basic) -->
+                <div id="creator-info" class="hidden items-center bg-slate-800 px-3 py-1.5 rounded-full border border-slate-700">
+                    <img src="https://ui-avatars.com/api/?name=TikTok+User&background=fe2c55&color=fff" class="w-6 h-6 rounded-full mr-2" alt="Avatar">
+                    <span class="text-sm font-medium text-slate-300">@davis_creator</span>
+                </div>
+                <button id="btn-login" class="px-4 py-1.5 bg-tiktok text-white text-sm font-semibold rounded-lg hover:bg-tiktok/90 transition shadow-lg shadow-tiktok/20" onclick="simulateLogin()">
+                    <i class="fa-brands fa-tiktok mr-1"></i> Connect TikTok
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-4 py-8 w-full flex-grow">
+        
+        <div class="mb-8 border-b border-slate-800 pb-4">
+            <h1 class="text-2xl font-bold text-white">Tạo Bài Đăng Mới</h1>
+            <p class="text-slate-400 text-sm mt-1">Xuất bản video trực tiếp thông qua TikTok Content Posting API.</p>
+        </div>
+
+        <form id="post-form" class="space-y-6 opacity-50 pointer-events-none transition-opacity duration-300">
+            <!-- Alert yêu cầu đăng nhập -->
+            <div id="login-alert" class="bg-amber-500/10 border border-amber-500/50 text-amber-400 p-4 rounded-xl text-sm flex items-center">
+                <i class="fa-solid fa-triangle-exclamation mr-3 text-lg"></i>
+                Vui lòng kết nối tài khoản TikTok (Login Kit) trước khi tải lên video.
+            </div>
+
+            <!-- Khối 1: Upload Video (TikTok Scope: video.upload) -->
+            <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800">
+                <h2 class="text-lg font-semibold text-white mb-4">1. Media Upload</h2>
+                <div class="border-2 border-dashed border-slate-700 rounded-xl p-8 text-center hover:border-brand-500 transition cursor-pointer">
+                    <i class="fa-solid fa-cloud-arrow-up text-4xl text-slate-500 mb-3"></i>
+                    <p class="text-sm text-slate-400">Kéo thả video vào đây hoặc <span class="text-brand-500">nhấn để chọn file</span></p>
+                    <p class="text-xs text-slate-500 mt-2">MP4, WebM (Tối đa 50MB cho bản Demo)</p>
+                    <input type="file" accept="video/mp4,video/webm" class="hidden">
+                </div>
+            </div>
+
+            <!-- Khối 2: Chi tiết bài đăng -->
+            <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 space-y-5">
+                <h2 class="text-lg font-semibold text-white mb-2">2. Chi tiết bài đăng</h2>
+                
+                <!-- Caption -->
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-2">Mô tả video (Caption & Hashtags)</label>
+                    <textarea rows="3" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-sm text-slate-200 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500" placeholder="Viết gì đó về video của bạn... #DavisAgent #Automation"></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Quyền riêng tư (Privacy) -->
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300 mb-2">Ai có thể xem video này?</label>
+                        <select class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-sm text-slate-200 focus:outline-none focus:border-brand-500">
+                            <option value="PUBLIC">Mọi người (Public)</option>
+                            <option value="FRIENDS">Bạn bè (Friends)</option>
+                            <option value="SELF_ONLY">Chỉ mình tôi (Private)</option>
+                        </select>
+                    </div>
+
+                    <!-- Tùy chọn Tương tác (Toggles) -->
+                    <div class="space-y-4 pt-1">
+                        <label class="block text-sm font-medium text-slate-300 mb-2">Cài đặt tương tác</label>
+                        
+                        <!-- Toggle Comment -->
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-slate-400">Cho phép bình luận (Comments)</span>
+                            <div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+                                <input type="checkbox" name="toggle" checked id="toggle-comment" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer border-slate-600 transition-all duration-300"/>
+                                <label for="toggle-comment" class="toggle-label block overflow-hidden h-5 rounded-full bg-slate-600 cursor-pointer transition-colors duration-300"></label>
+                            </div>
+                        </div>
+
+                        <!-- Toggle Duet -->
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-slate-400">Cho phép Duet</span>
+                            <div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+                                <input type="checkbox" name="toggle" checked id="toggle-duet" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer border-slate-600 transition-all duration-300"/>
+                                <label for="toggle-duet" class="toggle-label block overflow-hidden h-5 rounded-full bg-slate-600 cursor-pointer transition-colors duration-300"></label>
+                            </div>
+                        </div>
+
+                        <!-- Toggle Stitch -->
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-slate-400">Cho phép Stitch</span>
+                            <div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+                                <input type="checkbox" name="toggle" checked id="toggle-stitch" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer border-slate-600 transition-all duration-300"/>
+                                <label for="toggle-stitch" class="toggle-label block overflow-hidden h-5 rounded-full bg-slate-600 cursor-pointer transition-colors duration-300"></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Commercial Content (Bắt buộc theo yêu cầu review) -->
+                <div class="pt-4 border-t border-slate-800">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <span class="text-sm font-medium text-slate-300 block">Nội dung thương hiệu (Commercial Content)</span>
+                            <span class="text-xs text-slate-500">Tiết lộ nếu đây là nội dung quảng cáo hoặc được tài trợ.</span>
+                        </div>
+                        <div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+                            <input type="checkbox" name="toggle" id="toggle-commercial" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer border-slate-600 transition-all duration-300"/>
+                            <label for="toggle-commercial" class="toggle-label block overflow-hidden h-5 rounded-full bg-slate-600 cursor-pointer transition-colors duration-300"></label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Button (TikTok Scope: video.publish) -->
+            <div class="flex justify-end pt-4">
+                <button type="button" onclick="simulatePosting()" class="px-8 py-3 bg-brand-500 hover:bg-brand-600 text-slate-950 font-bold rounded-xl shadow-lg shadow-brand-500/20 transition-all flex items-center">
+                    <i class="fa-solid fa-paper-plane mr-2"></i> Xuất bản lên TikTok (video.publish)
+                </button>
+            </div>
+        </form>
+    </main>
+
+    <!-- Script mô phỏng thao tác cho Video Demo -->
+    <script>
+        // 1. Giả lập bấm Login TikTok
+        function simulateLogin() {
+            const btnLogin = document.getElementById('btn-login');
+            btnLogin.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-1"></i> Đang xác thực...';
+            
+            // Giả lập delay 1.5s (Trong video thực tế bạn sẽ chuyển sang popup TikTok)
+            setTimeout(() => {
+                btnLogin.classList.add('hidden');
+                document.getElementById('creator-info').classList.remove('hidden');
+                document.getElementById('creator-info').classList.add('flex');
+                
+                // Mở khóa Form
+                const form = document.getElementById('post-form');
+                form.classList.remove('opacity-50', 'pointer-events-none');
+                document.getElementById('login-alert').classList.add('hidden');
+                
+                alert("MÔ PHỎNG: Đã xác thực Login Kit thành công. Scopes được cấp: user.info.basic, video.upload, video.publish");
+            }, 1500);
+        }
+
+        // 2. Giả lập bấm Post
+        function simulatePosting() {
+            alert("Đang đẩy video lên Sandbox TikTok API (Mô phỏng)...");
+            setTimeout(() => {
+                alert("Đăng bài thành công! Trong video quay màn hình, hãy mở app TikTok trên điện thoại (kênh Sandbox) để chứng minh video đã lên.");
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
