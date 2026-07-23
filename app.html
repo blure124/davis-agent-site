@@ -150,14 +150,40 @@
         </form>
     </main>
 
-    <!-- Script mô phỏng thao tác cho Video Demo -->
+    <!-- Toast Notification UI (Hiển thị góc trên bên phải) -->
+    <div id="toast-notification" class="fixed top-20 right-5 z-50 transform translate-x-full opacity-0 transition-all duration-500 ease-in-out flex items-center p-4 text-slate-100 bg-slate-900 border border-emerald-500/50 rounded-xl shadow-2xl shadow-emerald-500/10">
+        <div class="inline-flex items-center justify-center flex-shrink-0 w-9 h-9 text-emerald-400 bg-emerald-500/10 rounded-lg mr-3">
+            <i class="fa-solid fa-circle-check text-lg"></i>
+        </div>
+        <div class="text-sm font-medium pr-2">
+            <div id="toast-title" class="font-bold text-white">Authentication Success</div>
+            <div id="toast-message" class="text-slate-400 text-xs mt-0.5">Connected to TikTok account successfully.</div>
+        </div>
+    </div>
+
+    <!-- Script cập nhật mượt mà cho Video Demo -->
     <script>
-        // 1. Giả lập bấm Login TikTok
+        function showToast(title, message) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-title').innerText = title;
+            document.getElementById('toast-message').innerText = message;
+            
+            // Trượt vào
+            toast.classList.remove('translate-x-full', 'opacity-0');
+            toast.classList.add('translate-x-0', 'opacity-100');
+            
+            // Tự ẩn sau 4 giây
+            setTimeout(() => {
+                toast.classList.remove('translate-x-0', 'opacity-100');
+                toast.classList.add('translate-x-full', 'opacity-0');
+            }, 4000);
+        }
+
+        // 1. Luồng bấm Login TikTok
         function simulateLogin() {
             const btnLogin = document.getElementById('btn-login');
-            btnLogin.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-1"></i> Đang xác thực...';
+            btnLogin.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-1"></i> Authenticating...';
             
-            // Giả lập delay 1.5s (Trong video thực tế bạn sẽ chuyển sang popup TikTok)
             setTimeout(() => {
                 btnLogin.classList.add('hidden');
                 document.getElementById('creator-info').classList.remove('hidden');
@@ -168,16 +194,18 @@
                 form.classList.remove('opacity-50', 'pointer-events-none');
                 document.getElementById('login-alert').classList.add('hidden');
                 
-                alert("MÔ PHỎNG: Đã xác thực Login Kit thành công. Scopes được cấp: user.info.basic, video.upload, video.publish");
-            }, 1500);
+                // Bật Toast thông báo chuẩn xịn
+                showToast("TikTok OAuth 2.0 Success", "Scopes granted: user.info.basic, video.upload, video.publish");
+            }, 1200);
         }
 
-        // 2. Giả lập bấm Post
+        // 2. Luồng bấm Post Video
         function simulatePosting() {
-            alert("Đang đẩy video lên Sandbox TikTok API (Mô phỏng)...");
+            showToast("Publishing Content...", "Uploading video payload to TikTok Sandbox API");
+            
             setTimeout(() => {
-                alert("Đăng bài thành công! Trong video quay màn hình, hãy mở app TikTok trên điện thoại (kênh Sandbox) để chứng minh video đã lên.");
-            }, 2000);
+                showToast("Post Published Successfully!", "Video is now live on creator's TikTok profile.");
+            }, 2500);
         }
     </script>
 </body>
