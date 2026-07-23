@@ -150,59 +150,69 @@
         </form>
     </main>
 
-    <!-- Toast Notification UI (Hiển thị góc trên bên phải) -->
+    <!-- Toast Notification UI -->
     <div id="toast-notification" class="fixed top-20 right-5 z-50 transform translate-x-full opacity-0 transition-all duration-500 ease-in-out flex items-center p-4 text-slate-100 bg-slate-900 border border-emerald-500/50 rounded-xl shadow-2xl shadow-emerald-500/10">
         <div class="inline-flex items-center justify-center flex-shrink-0 w-9 h-9 text-emerald-400 bg-emerald-500/10 rounded-lg mr-3">
             <i class="fa-solid fa-circle-check text-lg"></i>
         </div>
         <div class="text-sm font-medium pr-2">
             <div id="toast-title" class="font-bold text-white">Authentication Success</div>
-            <div id="toast-message" class="text-slate-400 text-xs mt-0.5">Connected to TikTok account successfully.</div>
+            <div id="toast-message" class="text-slate-400 text-xs mt-0.5">Connected to TikTok account.</div>
         </div>
     </div>
 
-    <!-- Script cập nhật mượt mà cho Video Demo -->
     <script>
         function showToast(title, message) {
             const toast = document.getElementById('toast-notification');
             document.getElementById('toast-title').innerText = title;
             document.getElementById('toast-message').innerText = message;
             
-            // Trượt vào
             toast.classList.remove('translate-x-full', 'opacity-0');
             toast.classList.add('translate-x-0', 'opacity-100');
             
-            // Tự ẩn sau 4 giây
             setTimeout(() => {
                 toast.classList.remove('translate-x-0', 'opacity-100');
                 toast.classList.add('translate-x-full', 'opacity-0');
             }, 4000);
         }
 
-        // 1. Luồng bấm Login TikTok
+        // 1. Mở Cửa sổ Popup OAuth TikTok khi bấm Connect
         function simulateLogin() {
-            const btnLogin = document.getElementById('btn-login');
-            btnLogin.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-1"></i> Authenticating...';
+            const width = 480;
+            const height = 680;
+            const left = (screen.width / 2) - (width / 2);
+            const top = (screen.height / 2) - (height / 2);
             
-            setTimeout(() => {
+            // Mở cửa sổ popup oauth.html
+            window.open(
+                'oauth.html', 
+                'TikTokOAuth', 
+                `width=${width},height=${height},top=${top},left=${left},resizable=yes,scrollbars=yes`
+            );
+        }
+
+        // 2. Lắng nghe sự kiện người dùng bấm "Authorize" từ cửa sổ Popup
+        window.addEventListener('message', function(event) {
+            if (event.data === 'TIKTOK_AUTH_SUCCESS') {
+                const btnLogin = document.getElementById('btn-login');
                 btnLogin.classList.add('hidden');
+                
                 document.getElementById('creator-info').classList.remove('hidden');
                 document.getElementById('creator-info').classList.add('flex');
                 
-                // Mở khóa Form
+                // Mở khóa Form đăng bài
                 const form = document.getElementById('post-form');
                 form.classList.remove('opacity-50', 'pointer-events-none');
                 document.getElementById('login-alert').classList.add('hidden');
                 
-                // Bật Toast thông báo chuẩn xịn
+                // Bật Toast thành công
                 showToast("TikTok OAuth 2.0 Success", "Scopes granted: user.info.basic, video.upload, video.publish");
-            }, 1200);
-        }
+            }
+        });
 
-        // 2. Luồng bấm Post Video
+        // 3. Giả lập đăng bài
         function simulatePosting() {
             showToast("Publishing Content...", "Uploading video payload to TikTok Sandbox API");
-            
             setTimeout(() => {
                 showToast("Post Published Successfully!", "Video is now live on creator's TikTok profile.");
             }, 2500);
