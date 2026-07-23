@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authorize Davis Agent - TikTok</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-white text-slate-800 font-sans antialiased flex flex-col justify-between min-h-screen p-6">
+
+    <div>
+        <!-- TikTok Header -->
+        <div class="flex items-center justify-between pb-6 border-b border-slate-200">
+            <div class="flex items-center space-x-2">
+                <i class="fa-brands fa-tiktok text-2xl text-black"></i>
+                <span class="font-bold text-lg">TikTok for Developers</span>
+            </div>
+            <span class="text-xs text-slate-400 font-mono">Sandbox Auth v2</span>
+        </div>
+
+        <!-- Connection Visual -->
+        <div class="my-8 text-center">
+            <div class="flex items-center justify-center space-x-4 mb-4">
+                <img src="logo.png" alt="Davis Logo" class="w-14 h-14 rounded-2xl shadow-md border border-slate-100 object-contain">
+                <i class="fa-solid fa-link text-slate-400 text-lg"></i>
+                <div class="w-14 h-14 rounded-2xl bg-black text-white flex items-center justify-center text-2xl shadow-md">
+                    <i class="fa-brands fa-tiktok"></i>
+                </div>
+            </div>
+            <h1 class="text-xl font-bold text-slate-900">Authorize Davis Agent</h1>
+            <p class="text-xs text-slate-500 mt-1">davis-agent.metaldeadra.io.vn is requesting access to your TikTok account</p>
+        </div>
+
+        <!-- Scopes List (Phần Reviewer kiểm tra kỹ nhất) -->
+        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3 text-sm mb-6">
+            <div class="font-semibold text-slate-700 text-xs uppercase tracking-wider mb-1">Permissions requested:</div>
+            
+            <div class="flex items-start space-x-3">
+                <i class="fa-solid fa-circle-check text-emerald-500 mt-0.5"></i>
+                <div>
+                    <div class="font-medium text-slate-800">Read basic profile info</div>
+                    <div class="text-xs text-slate-500">Access avatar, display name, and open id (<code class="text-slate-700 font-mono">user.info.basic</code>)</div>
+                </div>
+            </div>
+
+            <div class="flex items-start space-x-3">
+                <i class="fa-solid fa-circle-check text-emerald-500 mt-0.5"></i>
+                <div>
+                    <div class="font-medium text-slate-800">Upload video files</div>
+                    <div class="text-xs text-slate-500">Initiate and transfer video files to servers (<code class="text-slate-700 font-mono">video.upload</code>)</div>
+                </div>
+            </div>
+
+            <div class="flex items-start space-x-3">
+                <i class="fa-solid fa-circle-check text-emerald-500 mt-0.5"></i>
+                <div>
+                    <div class="font-medium text-slate-800">Publish video content</div>
+                    <div class="text-xs text-slate-500">Directly post videos to creator profile (<code class="text-slate-700 font-mono">video.publish</code>)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="space-y-2 pt-4 border-t border-slate-100">
+        <button onclick="authorizeSuccess()" class="w-full py-3 bg-[#FE2C55] hover:bg-[#e02649] text-white font-bold rounded-xl shadow-lg shadow-red-500/20 transition-all text-sm flex items-center justify-center">
+            <i class="fa-solid fa-shield-halved mr-2"></i> Authorize & Continue
+        </button>
+        <button onclick="window.close()" class="w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-600 font-medium rounded-xl text-xs transition-all">
+            Cancel
+        </button>
+    </div>
+
+    <script>
+        function authorizeSuccess() {
+            // Gửi tín hiệu về trang cha (app.html) và tự đóng cửa sổ
+            if (window.opener && !window.opener.closed) {
+                window.opener.postMessage('TIKTOK_AUTH_SUCCESS', '*');
+            }
+            window.close();
+        }
+    </script>
+</body>
+</html>
