@@ -32,7 +32,7 @@
             <p class="text-xs text-slate-500 mt-1">davis-agent.metaldeadra.io.vn is requesting access to your TikTok account</p>
         </div>
 
-        <!-- Scopes List (Phần Reviewer kiểm tra kỹ nhất) -->
+        <!-- Scopes List (Đã đồng bộ 2 Scopes chuẩn) -->
         <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3 text-sm mb-6">
             <div class="font-semibold text-slate-700 text-xs uppercase tracking-wider mb-1">Permissions requested:</div>
             
@@ -47,16 +47,8 @@
             <div class="flex items-start space-x-3">
                 <i class="fa-solid fa-circle-check text-emerald-500 mt-0.5"></i>
                 <div>
-                    <div class="font-medium text-slate-800">Upload video files</div>
-                    <div class="text-xs text-slate-500">Initiate and transfer video files to servers (<code class="text-slate-700 font-mono">video.upload</code>)</div>
-                </div>
-            </div>
-
-            <div class="flex items-start space-x-3">
-                <i class="fa-solid fa-circle-check text-emerald-500 mt-0.5"></i>
-                <div>
-                    <div class="font-medium text-slate-800">Publish video content</div>
-                    <div class="text-xs text-slate-500">Directly post videos to creator profile (<code class="text-slate-700 font-mono">video.publish</code>)</div>
+                    <div class="font-medium text-slate-800">Upload and publish video content</div>
+                    <div class="text-xs text-slate-500">Upload video payload and publish directly to creator profile (<code class="text-slate-700 font-mono">video.upload</code>)</div>
                 </div>
             </div>
         </div>
@@ -74,7 +66,6 @@
 
     <script>
         function authorizeSuccess() {
-            // Gửi tín hiệu về trang cha (app.html) và tự đóng cửa sổ
             if (window.opener && !window.opener.closed) {
                 window.opener.postMessage('TIKTOK_AUTH_SUCCESS', '*');
             }
