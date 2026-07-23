@@ -132,7 +132,7 @@
                         </select>
                     </div>
 
-                    <!-- Tùy chọn Tương tác (Toggles mặc định TẮT / FALSE) -->
+                    <!-- Tùy chọn Tương tác (Mặc định TẮT / FALSE) -->
                     <div class="space-y-4 pt-1">
                         <label class="block text-sm font-medium text-slate-300 mb-2">Cài đặt tương tác</label>
                         
@@ -180,10 +180,10 @@
                 </div>
             </div>
 
-            <!-- Submit Button (TikTok Scope: video.publish) -->
+            <!-- Submit Button (Đã cập nhật tên Product API chuẩn) -->
             <div class="flex justify-end pt-4">
                 <button type="button" onclick="simulatePosting()" class="px-8 py-3 bg-brand-500 hover:bg-brand-600 text-slate-950 font-bold rounded-xl shadow-lg shadow-brand-500/20 transition-all flex items-center">
-                    <i class="fa-solid fa-paper-plane mr-2"></i> Xuất bản lên TikTok (video.publish)
+                    <i class="fa-solid fa-paper-plane mr-2"></i> Xuất bản lên TikTok (Content Posting API)
                 </button>
             </div>
         </form>
@@ -200,7 +200,7 @@
         </div>
     </div>
 
-    <!-- Script Xử Lý Giao Diện linh hoạt & Đọc Metadata Video -->
+    <!-- Script Xử Lý Giao Diện linh hoạt -->
     <script>
         function showToast(title, message) {
             const toast = document.getElementById('toast-notification');
@@ -230,7 +230,7 @@
             );
         }
 
-        // 2. Lắng nghe sự kiện người dùng bấm "Authorize" từ Popup
+        // 2. Lắng nghe sự kiện người dùng bấm "Authorize" từ Popup (Đã cập nhật 2 Scopes)
         window.addEventListener('message', function(event) {
             if (event.data === 'TIKTOK_AUTH_SUCCESS') {
                 const btnLogin = document.getElementById('btn-login');
@@ -243,7 +243,7 @@
                 form.classList.remove('opacity-50', 'pointer-events-none');
                 document.getElementById('login-alert').classList.add('hidden');
                 
-                showToast("TikTok OAuth 2.0 Success", "Scopes granted: user.info.basic, video.upload, video.publish");
+                showToast("TikTok OAuth 2.0 Success", "Scopes granted: user.info.basic, video.upload");
             }
         });
 
@@ -267,12 +267,10 @@
             const fileExt = file.name.split('.').pop().toUpperCase();
             document.getElementById('file-meta').innerText = `${sizeMB} MB • ${fileExt} Video`;
 
-            // Tạo Object URL cho thẻ Video Thumbnail
             const videoElement = document.getElementById('video-preview');
             const videoUrl = URL.createObjectURL(file);
             videoElement.src = videoUrl;
 
-            // Đọc thời lượng (Duration) từ tệp video
             videoElement.onloadedmetadata = function() {
                 const duration = Math.round(videoElement.duration);
                 const minutes = Math.floor(duration / 60);
@@ -284,7 +282,7 @@
             showToast("Video Loaded", `${file.name} is ready for upload.`);
         }
 
-        // Bắt sự kiện Kéo thả (Drag and Drop)
+        // Drag and Drop
         const dropZone = document.getElementById('drop-zone');
         if (dropZone) {
             ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
