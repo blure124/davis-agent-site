@@ -24,6 +24,25 @@
             }
         }
     </script>
+    <style>
+        @keyframes tiktokShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .btn-tiktok-animated {
+            background: linear-gradient(-45deg, #25F4EE, #FE2C55, #22c55e, #00f2fe);
+            background-size: 300% 300%;
+            animation: tiktokShift 4s ease infinite;
+            transition: all 0.3s ease;
+        }
+
+        .btn-tiktok-animated:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 0 20px rgba(254, 44, 85, 0.5), 0 0 10px rgba(37, 244, 238, 0.5);
+        }
+    </style>
 </head>
 <body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-brand-500 selection:text-white min-h-screen flex flex-col justify-between">
 
