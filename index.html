@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi" class="dark">
+<html lang="en" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -32,150 +32,201 @@
         }
 
         .btn-tiktok-animated {
-            background: linear-gradient(-45deg, #25F4EE, #FE2C55, #22c55e, #00f2fe);
+            background: linear-gradient(-45deg, #25F4EE, #FE2C55, #000000, #25F4EE);
             background-size: 300% 300%;
-            animation: tiktokShift 4s ease infinite;
-            transition: all 0.3s ease;
+            animation: tiktokShift 6s ease infinite;
         }
 
-        .btn-tiktok-animated:hover {
-            transform: translateY(-2px) scale(1.03);
-            box-shadow: 0 0 20px rgba(254, 44, 85, 0.5), 0 0 10px rgba(37, 244, 238, 0.5);
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #020617;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
         }
     </style>
 </head>
-<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-brand-500 selection:text-white min-h-screen flex flex-col justify-between">
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-brand-500 selection:text-slate-950 min-h-screen flex flex-col justify-between">
 
-    <!-- Header Navigation -->
-    <header class="border-b border-slate-800/80 bg-slate-900/50 backdrop-blur-md sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-            
-            <!-- Logo bên trái -->
-            <a href="index.html" class="flex items-center shrink-0">
-                <div class="p-1 bg-slate-900/90 rounded-xl border border-slate-700/60 shadow-lg shadow-black/30 overflow-hidden flex items-center justify-center">
+    <header class="border-b border-slate-800/80 bg-slate-900/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="index.html" class="flex items-center space-x-3 group">
+                <div class="p-1 bg-slate-900 rounded-xl border border-slate-700/60 shadow-lg shadow-black/30 overflow-hidden flex items-center justify-center group-hover:border-brand-500/50 transition-colors">
                     <img src="logo.png" alt="Davis Agent Logo" class="h-8 w-auto object-contain rounded-lg">
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-bold text-lg text-white tracking-wide leading-tight group-hover:text-brand-500 transition-colors">Davis Agent</span>
+                    <span class="text-[10px] text-slate-400 font-mono tracking-wider">v2.4 Production</span>
                 </div>
             </a>
 
-            <!-- Menu ở giữa -->
-            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-400">
-                <a href="#features" class="hover:text-white transition-colors">Tính năng</a>
-                <a href="app.html" class="hover:text-white transition-colors">Tích hợp TikTok</a>
-                <a href="terms.html" class="hover:text-white transition-colors">Điều khoản dịch vụ</a>
-                <a href="privacy.html" class="hover:text-white transition-colors">Chính sách bảo mật</a>
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
+                <a href="#features" class="hover:text-brand-500 transition-colors">Features</a>
+                <a href="#architecture" class="hover:text-brand-500 transition-colors">API Architecture</a>
+                <a href="terms.html" class="hover:text-brand-500 transition-colors">Terms</a>
+                <a href="privacy.html" class="hover:text-brand-500 transition-colors">Privacy</a>
             </nav>
 
-            <!-- Nút CTA bên phải -->
-            <!-- Nút CTA bên phải (Đã nâng cấp to hơn & chuyển màu TikTok) -->
-            <div class="shrink-0">
-                <a href="app.html" class="btn-tiktok-animated inline-flex items-center justify-center px-6 py-2.5 rounded-xl text-slate-950 font-bold text-base tracking-wide shadow-lg active:scale-95">
-                    <i class="fa-solid fa-bolt mr-2 text-sm"></i> Bắt đầu ngay
+            <div class="flex items-center space-x-3">
+                <a href="app.html" class="px-4 py-2 bg-brand-500 hover:bg-brand-600 text-slate-950 font-bold text-sm rounded-xl transition-all shadow-lg shadow-brand-500/20 flex items-center">
+                    <i class="fa-solid fa-gauge mr-2"></i> Open Dashboard
                 </a>
             </div>
-
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <main>
-        <section class="relative py-20 lg:py-28 overflow-hidden">
-            <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(34,197,94,0.12),transparent_50%)]"></div>
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-                <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-slate-800/80 border border-slate-700/60 text-xs font-medium text-brand-500 mb-6">
-                    <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
-                    <span>Hệ thống Tự động hóa Nội dung Đa nền tảng</span>
+    <main class="flex-grow">
+        <section class="relative overflow-hidden pt-16 pb-20 lg:pt-24 lg:pb-28">
+            <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-brand-500/10 blur-[120px] rounded-full pointer-events-none"></div>
+            <div class="absolute top-1/3 right-10 w-[300px] h-[300px] bg-tiktok/10 blur-[100px] rounded-full pointer-events-none"></div>
+
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+                
+                <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 bg-slate-900/90 border border-slate-700/60 rounded-full text-xs font-medium text-emerald-400 mb-8 shadow-inner">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                    <span>TikTok Content Automation Platform</span>
                 </div>
-                <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white max-w-4xl mx-auto leading-tight">
-                    Quản lý & Tự động Đăng Video TikTok cùng <span class="bg-gradient-to-r from-brand-500 via-emerald-400 to-teal-300 bg-clip-text text-transparent">Davis AI Agent</span>
+
+                <h1 class="text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-tight mb-6">
+                    Automated TikTok Video <br class="hidden sm:inline">
+                    <span class="bg-clip-text text-transparent bg-gradient-to-r from-brand-500 via-emerald-300 to-teal-400">Management & Publishing</span>
                 </h1>
-                <p class="mt-6 text-lg sm:text-xl text-slate-400 max-w-2xl mx-auto font-normal">
-                    Giải pháp toàn diện hỗ trợ sáng tạo, lên lịch trình và xuất bản video chất lượng cao trực tiếp lên TikTok thông qua API chính thức.
+
+                <p class="max-w-3xl mx-auto text-base sm:text-lg text-slate-400 mb-10 leading-relaxed">
+                    Integrated platform with TikTok Content Posting API to streamline posting workflows, manage OAuth 2.0 authorization, and automate short-video publishing.
                 </p>
-                <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-                    <a href="app.html" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-white text-slate-950 font-semibold hover:bg-slate-200 transition-all shadow-lg">
-                        Khám phá Tính năng
+
+                <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                    <a href="app.html" class="w-full sm:w-auto px-8 py-3.5 bg-brand-500 hover:bg-brand-600 text-slate-950 font-bold rounded-xl shadow-xl shadow-brand-500/25 transition-all transform hover:-translate-y-0.5 flex items-center justify-center text-sm">
+                        <i class="fa-solid fa-paper-plane mr-2"></i> Open Publishing Dashboard (App UI)
                     </a>
-                    <a href="privacy.html" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 font-semibold hover:bg-slate-800 transition-all">
-                        Xem Chính sách Bảo mật
+                    <a href="oauth.html" onclick="window.open('oauth.html','TikTokOAuth','width=480,height=680'); return false;" class="w-full sm:w-auto px-8 py-3.5 btn-tiktok-animated text-white font-bold rounded-xl shadow-xl transition-all transform hover:-translate-y-0.5 flex items-center justify-center text-sm border border-white/20">
+                        <i class="fa-brands fa-tiktok mr-2 text-lg"></i> OAuth 2.0 Authorization (Login Kit)
                     </a>
                 </div>
             </div>
         </section>
 
-        <!-- TikTok Integration & Scopes Section -->
-        <section id="integration" class="py-16 bg-slate-900/60 border-y border-slate-800/80">
+        <section id="features" class="py-16 bg-slate-900/50 border-y border-slate-800/80">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-3xl mx-auto mb-16">
-                    <h2 class="text-3xl font-bold text-white">Tích hợp Trực tiếp với TikTok API</h2>
-                    <p class="mt-4 text-slate-400">Davis Agent tuân thủ nghiêm ngặt các quy định bảo mật và sử dụng các Scope API chính thức từ TikTok Developer Platform.</p>
+                <div class="text-center mb-14">
+                    <span class="text-xs font-bold text-brand-500 uppercase tracking-widest">KEY FEATURES</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">Core Capabilities</h2>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div class="p-6 rounded-2xl bg-slate-800/50 border border-slate-700/50 hover:border-brand-500/50 transition-all">
-                        <div class="w-12 h-12 rounded-xl bg-tiktok/10 text-tiktok flex items-center justify-center text-xl mb-4">
-                            <i class="fa-solid fa-user-check"></i>
-                        </div>
-                        <h3 class="text-xl font-semibold text-white mb-2">Login Kit</h3>
-                        <p class="text-slate-400 text-sm mb-4">Xác thực người dùng an toàn thông qua TikTok OAuth 2.0.</p>
-                        <span class="inline-block px-2.5 py-1 rounded bg-slate-900 text-xs font-mono text-emerald-400 border border-slate-700">user.info.basic</span>
-                    </div>
 
-                    <div class="p-6 rounded-2xl bg-slate-800/50 border border-slate-700/50 hover:border-brand-500/50 transition-all">
-                        <div class="w-12 h-12 rounded-xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-xl mb-4">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-slate-950/80 p-8 rounded-2xl border border-slate-800/80 hover:border-brand-500/50 transition-all duration-300 space-y-4">
+                        <div class="w-12 h-12 bg-brand-500/10 text-brand-500 rounded-xl flex items-center justify-center text-xl font-bold border border-brand-500/20">
                             <i class="fa-solid fa-cloud-arrow-up"></i>
                         </div>
-                        <h3 class="text-xl font-semibold text-white mb-2">Video Uploading</h3>
-                        <p class="text-slate-400 text-sm mb-4">Tải video từ hệ thống lưu trữ trực tiếp lên máy chủ TikTok.</p>
-                        <span class="inline-block px-2.5 py-1 rounded bg-slate-900 text-xs font-mono text-emerald-400 border border-slate-700">video.upload</span>
+                        <h3 class="text-lg font-bold text-white">Automated Video Upload</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Supports MP4 and WebM formats optimized for 9:16 vertical stream. Auto-extracts duration and media preview.
+                        </p>
                     </div>
 
-                    <div class="p-6 rounded-2xl bg-slate-800/50 border border-slate-700/50 hover:border-brand-500/50 transition-all">
-                        <div class="w-12 h-12 rounded-xl bg-teal-500/10 text-teal-400 flex items-center justify-center text-xl mb-4">
-                            <i class="fa-solid fa-share-nodes"></i>
+                    <div class="bg-slate-950/80 p-8 rounded-2xl border border-slate-800/80 hover:border-brand-500/50 transition-all duration-300 space-y-4">
+                        <div class="w-12 h-12 bg-tiktok/10 text-tiktok rounded-xl flex items-center justify-center text-xl font-bold border border-tiktok/20">
+                            <i class="fa-solid fa-sliders"></i>
                         </div>
-                        <h3 class="text-xl font-semibold text-white mb-2">Content Publishing</h3>
-                        <p class="text-slate-400 text-sm mb-4">Xuất bản video lên kênh cá nhân kèm cấu hình tiêu đề và cài đặt riêng tư.</p>
-                        <span class="inline-block px-2.5 py-1 rounded bg-slate-900 text-xs font-mono text-emerald-400 border border-slate-700">video.publish</span>
+                        <h3 class="text-lg font-bold text-white">Privacy & Interaction Settings</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Flexibly configure privacy (Public/Private), toggles for Comments, Duet, Stitch, and commercial content disclosures.
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-950/80 p-8 rounded-2xl border border-slate-800/80 hover:border-brand-500/50 transition-all duration-300 space-y-4">
+                        <div class="w-12 h-12 bg-teal-500/10 text-teal-400 rounded-xl flex items-center justify-center text-xl font-bold border border-teal-500/20">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Secure OAuth 2.0 Auth</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Integrates TikTok Login Kit with standard <code class="text-emerald-400 font-mono">user.info.basic</code> and <code class="text-emerald-400 font-mono">video.upload</code> scopes, securing tokens and profile data.
+                        </p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Features Section -->
-        <section id="features" class="py-20">
+        <section id="architecture" class="py-16">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-                    <div>
-                        <h2 class="text-3xl font-bold text-white leading-tight mb-6">
-                            Tự động hóa luồng làm việc cho Nhà sáng tạo nội dung
-                        </h2>
-                        <ul class="space-y-4">
-                            <li class="flex items-start space-x-3">
-                                <i class="fa-solid fa-circle-check text-brand-500 mt-1"></i>
-                                <span class="text-slate-300">Quản lý kịch bản và dựng video tự động qua AI.</span>
-                            </li>
-                            <li class="flex items-start space-x-3">
-                                <i class="fa-solid fa-circle-check text-brand-500 mt-1"></i>
-                                <span class="text-slate-300">Lên lịch đăng bài linh hoạt, không lo trễ giờ vàng.</span>
-                            </li>
-                            <li class="flex items-start space-x-3">
-                                <i class="fa-solid fa-circle-check text-brand-500 mt-1"></i>
-                                <span class="text-slate-300">Bảo mật thông tin đăng nhập với quy chuẩn Mã hóa Access Token nghiêm ngặt.</span>
-                            </li>
-                        </ul>
+                <div class="text-center mb-14">
+                    <span class="text-xs font-bold text-brand-500 uppercase tracking-widest">WORKFLOW DIAGRAM</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">TikTok API Data Flow Architecture</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 relative">
+                    <div class="bg-slate-900/60 p-6 rounded-xl border border-slate-800 text-center space-y-3 relative">
+                        <div class="w-8 h-8 bg-slate-800 text-brand-500 rounded-full flex items-center justify-center font-bold text-sm mx-auto border border-slate-700">1</div>
+                        <h4 class="font-bold text-white text-sm">1. OAuth 2.0 Authorization</h4>
+                        <p class="text-xs text-slate-400">User grants <code class="text-slate-200">user.info.basic</code> & <code class="text-slate-200">video.upload</code> scopes</p>
                     </div>
-                    <div class="p-8 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 border border-slate-700 shadow-2xl">
-                        <div class="flex items-center justify-between pb-4 border-b border-slate-700 mb-6">
-                            <span class="text-sm font-semibold text-slate-300">Trạng thái Bảng điều khiển Davis</span>
-                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-medium">Hoạt động</span>
-                        </div>
-                        <div class="space-y-4">
+
+                    <div class="bg-slate-900/60 p-6 rounded-xl border border-slate-800 text-center space-y-3 relative">
+                        <div class="w-8 h-8 bg-slate-800 text-brand-500 rounded-full flex items-center justify-center font-bold text-sm mx-auto border border-slate-700">2</div>
+                        <h4 class="font-bold text-white text-sm">2. Payload Preparation</h4>
+                        <p class="text-xs text-slate-400">Davis Agent prepares video payload, caption & privacy settings</p>
+                    </div>
+
+                    <div class="bg-slate-900/60 p-6 rounded-xl border border-slate-800 text-center space-y-3 relative">
+                        <div class="w-8 h-8 bg-slate-800 text-brand-500 rounded-full flex items-center justify-center font-bold text-sm mx-auto border border-slate-700">3</div>
+                        <h4 class="font-bold text-white text-sm">3. Upload via API</h4>
+                        <p class="text-xs text-slate-400">Sends request to TikTok Content Posting API</p>
+                    </div>
+
+                    <div class="bg-slate-900/60 p-6 rounded-xl border border-slate-800 text-center space-y-3 relative">
+                        <div class="w-8 h-8 bg-slate-800 text-brand-500 rounded-full flex items-center justify-center font-bold text-sm mx-auto border border-slate-700">4</div>
+                        <h4 class="font-bold text-white text-sm">4. Channel Publishing</h4>
+                        <p class="text-xs text-slate-400">Video goes live directly on creator's TikTok profile</p>
+                    </div>
+                </div>
+
+                <div class="mt-12 bg-slate-900/80 rounded-2xl border border-slate-800 p-6 sm:p-8">
+                    <h3 class="text-lg font-bold text-white mb-6 flex items-center">
+                        <i class="fa-solid fa-circle-info text-brand-500 mr-2"></i> App Identification Info
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-3">
                             <div class="p-3 bg-slate-950/60 rounded-xl border border-slate-800 flex justify-between items-center text-sm">
-                                <span class="text-slate-400">Kênh kết nối:</span>
+                                <span class="text-slate-400">App Name:</span>
+                                <span class="text-white font-medium">Davis Agent</span>
+                            </div>
+                            <div class="p-3 bg-slate-950/60 rounded-xl border border-slate-800 flex justify-between items-center text-sm">
+                                <span class="text-slate-400">Primary Domain:</span>
+                                <span class="text-brand-500 font-mono font-medium">davis-agent.metaldeadra.io.vn</span>
+                            </div>
+                            <div class="p-3 bg-slate-950/60 rounded-xl border border-slate-800 flex justify-between items-center text-sm">
+                                <span class="text-slate-400">Redirect URI:</span>
+                                <span class="text-slate-300 font-mono text-xs">.../oauth.html</span>
+                            </div>
+                            <div class="p-3 bg-slate-950/60 rounded-xl border border-slate-800 flex justify-between items-center text-sm">
+                                <span class="text-slate-400">TikTok Scopes:</span>
+                                <span class="text-emerald-400 font-mono text-xs">user.info.basic, video.upload</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div class="p-3 bg-slate-950/60 rounded-xl border border-slate-800 flex justify-between items-center text-sm">
+                                <span class="text-slate-400">Authorization Model:</span>
+                                <span class="text-white font-medium">OAuth 2.0 Flow</span>
+                            </div>
+                            <div class="p-3 bg-slate-950/60 rounded-xl border border-slate-800 flex justify-between items-center text-sm">
+                                <span class="text-slate-400">Integration Type:</span>
+                                <span class="text-slate-300 font-medium">TikTok Login Kit & Content Posting API</span>
+                            </div>
+                            <div class="p-3 bg-slate-950/60 rounded-xl border border-slate-800 flex justify-between items-center text-sm">
+                                <span class="text-slate-400">Target Channel:</span>
                                 <span class="text-white font-medium">@davis_agent_official</span>
                             </div>
                             <div class="p-3 bg-slate-950/60 rounded-xl border border-slate-800 flex justify-between items-center text-sm">
-                                <span class="text-slate-400">Trạng thái TikTok API:</span>
-                                <span class="text-brand-500 font-medium">Đã xác thực (Active)</span>
+                                <span class="text-slate-400">TikTok API Status:</span>
+                                <span class="text-brand-500 font-medium">Verified (Active)</span>
                             </div>
                         </div>
                     </div>
@@ -184,18 +235,18 @@
         </section>
     </main>
 
-    <!-- Footer -->
     <footer class="bg-slate-900 border-t border-slate-800 py-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
             <div class="text-sm text-slate-500">
                 &copy; 2026 Davis Agent (metaldeadra.io.vn). All rights reserved.
             </div>
             <div class="flex space-x-6 text-sm text-slate-400">
-                <a href="terms.html" class="hover:text-white transition-colors">Điều khoản dịch vụ</a>
-                <a href="privacy.html" class="hover:text-white transition-colors">Chính sách bảo mật</a>
-                <a href="mailto:support@metaldeadra.io.vn" class="hover:text-white transition-colors">Liên hệ hỗ trợ</a>
+                <a href="terms.html" class="hover:text-white transition-colors">Terms of Service</a>
+                <a href="privacy.html" class="hover:text-white transition-colors">Privacy Policy</a>
+                <a href="mailto:support@metaldeadra.io.vn" class="hover:text-white transition-colors">Support: support@metaldeadra.io.vn</a>
             </div>
         </div>
     </footer>
+
 </body>
 </html>
