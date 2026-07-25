@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi" class="dark">
+<html lang="en" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,57 +15,57 @@
                     <img src="logo.png" alt="Davis Agent Logo" class="h-8 w-auto object-contain rounded-lg">
                 </div>
             </a>
-            <a href="index.html" class="text-sm text-slate-400 hover:text-white">← Quay lại Trang chủ</a>
+            <a href="index.html" class="text-sm text-slate-400 hover:text-white transition">← Back to Home</a>
         </div>
     </header>
 
     <main class="max-w-4xl mx-auto px-4 py-12 flex-grow">
         <div class="bg-slate-900/60 p-8 sm:p-12 rounded-2xl border border-slate-800 shadow-xl">
-            <h1 class="text-3xl font-extrabold text-white mb-2">Privacy Policy (Chính sách Bảo mật)</h1>
-            <p class="text-slate-400 text-sm mb-8">Ngày cập nhật gần nhất: 23 tháng 07, 2026</p>
+            <h1 class="text-3xl font-extrabold text-white mb-2">Privacy Policy</h1>
+            <p class="text-slate-400 text-sm mb-8">Last Updated: July 23, 2026</p>
 
             <div class="space-y-6 text-slate-300 text-sm leading-relaxed">
                 <section>
-                    <h2 class="text-lg font-semibold text-white mb-2">1. Thu thập Thông tin</h2>
-                    <p>Khi bạn ủy quyền kết nối TikTok qua Davis Agent, chúng tôi chỉ thu thập các thông tin tối thiểu do TikTok cung cấp theo sự cho phép của bạn:</p>
+                    <h2 class="text-lg font-semibold text-white mb-2">1. Information We Collect</h2>
+                    <p>When you authorize Davis Agent to connect with your TikTok account, we collect only the minimal data necessary to provide our services:</p>
                     <ul class="list-disc pl-5 mt-2 space-y-1">
-                        <li>Thông tin hồ sơ cơ bản (TikTok Open ID, tên hiển thị, ảnh đại diện).</li>
-                        <li>Thông tin tệp video và dữ liệu liên quan mà bạn chủ động chọn đăng tải.</li>
-                        <li>Access Token & Refresh Token phục vụ mục đích duy trì kết nối đăng bài tự động.</li>
+                        <li><strong>Basic Profile Information:</strong> TikTok Open ID, display name, and avatar URL (<code class="text-emerald-400 font-mono">user.info.basic</code>).</li>
+                        <li><strong>Media Assets & Metadata:</strong> Video files, captions, privacy settings, and interaction toggles that you explicitly select for uploading (<code class="text-emerald-400 font-mono">video.upload</code>).</li>
+                        <li><strong>OAuth Tokens:</strong> Encrypted Access Tokens and Refresh Tokens required to maintain API connection.</li>
                     </ul>
                 </section>
 
                 <section>
-                    <h2 class="text-lg font-semibold text-white mb-2">2. Mục đích Sử dụng Dữ liệu</h2>
-                    <p>Dữ liệu thu thập chỉ được dùng để:</p>
+                    <h2 class="text-lg font-semibold text-white mb-2">2. How We Use Information</h2>
+                    <p>Collected data is strictly used for:</p>
                     <ul class="list-disc pl-5 mt-2 space-y-1">
-                        <li>Xác thực quyền sở hữu kênh và hiển thị giao diện quản lý trên Davis Agent.</li>
-                        <li>Thực hiện các tác vụ tải lên và xuất bản video lên TikTok theo lịch trình do bạn thiết lập.</li>
+                        <li>Authenticating channel ownership and displaying creator credentials on your dashboard.</li>
+                        <li>Executing automated video upload and publishing workflows as configured by the user.</li>
                     </ul>
-                    <p class="mt-2 text-slate-400">Chúng tôi cam kết <strong>KHÔNG</strong> chia sẻ, bán hoặc chuyển nhượng dữ liệu cá nhân của bạn cho bất kỳ bên thứ ba nào khác.</p>
+                    <p class="mt-2 text-slate-400">We <strong>DO NOT</strong> sell, rent, trade, or transfer your personal data or authentication tokens to any third parties.</p>
                 </section>
 
                 <section>
-                    <h2 class="text-lg font-semibold text-white mb-2">3. Bảo mật Dữ liệu</h2>
-                    <p>Tất cả các chuỗi Access Token và Refresh Token đều được mã hóa bằng thuật toán AES-256 an toàn và lưu trữ trong hệ thống cô lập. Chỉ hệ thống tiến trình xử lý tự động mới có quyền truy xuất mã định danh này.</p>
+                    <h2 class="text-lg font-semibold text-white mb-2">3. Data Security</h2>
+                    <p>All authentication tokens are encrypted at rest using AES-256 standard encryption and transmitted securely over HTTPS. Token access is restricted to automated system background tasks required for publishing.</p>
                 </section>
 
                 <section class="p-6 rounded-xl bg-slate-800/80 border border-slate-700">
-                    <h2 class="text-lg font-semibold text-emerald-400 mb-2">4. Hướng dẫn Hủy liên kết & Xóa Dữ liệu (Data Deletion Request)</h2>
-                    <p class="mb-3">Nếu bạn muốn thu hồi quyền truy cập và yêu cầu xóa toàn bộ dữ liệu lưu trữ liên quan đến tài khoản TikTok của mình, bạn có thể thực hiện theo 2 cách:</p>
+                    <h2 class="text-lg font-semibold text-emerald-400 mb-2">4. User Right & Data Deletion Instructions</h2>
+                    <p class="mb-3">You can revoke access and request the complete deletion of your stored account data at any time through either of the following methods:</p>
                     <ol class="list-decimal pl-5 space-y-2">
                         <li>
-                            <strong>Trực tiếp trên ứng dụng TikTok:</strong> Vào ứng dụng TikTok &rarr; Hồ sơ &rarr; Cài đặt và quyền riêng tư &rarr; Bảo mật &rarr; Quyền của ứng dụng &rarr; Chọn <strong>Davis Agent</strong> và bấm <strong>Hủy quyền (Remove Access)</strong>.
+                            <strong>Directly via TikTok App:</strong> Open TikTok &rarr; Profile &rarr; Settings and Privacy &rarr; Security &rarr; App Permissions &rarr; Select <strong>Davis Agent</strong> and click <strong>Remove Access</strong>.
                         </li>
                         <li>
-                            <strong>Gửi yêu cầu xóa dữ liệu:</strong> Gửi email về <a href="mailto:support@metaldeadra.io.vn" class="text-emerald-400 underline">support@metaldeadra.io.vn</a> với tiêu đề <em>"Yêu cầu xóa dữ liệu TikTok - [TikTok Open ID của bạn]"</em>. Chúng tôi sẽ xử lý và xóa toàn bộ dữ liệu token khỏi hệ thống trong vòng 24 giờ làm việc.
+                            <strong>Email Data Deletion Request:</strong> Send an email to <a href="mailto:support@metaldeadra.io.vn" class="text-emerald-400 underline">support@metaldeadra.io.vn</a> with the subject line <em>"TikTok Data Deletion Request - [Your TikTok Open ID or Display Name]"</em>. All associated tokens and record logs will be permanently deleted within 24 business hours.
                         </li>
                     </ol>
                 </section>
 
                 <section>
-                    <h2 class="text-lg font-semibold text-white mb-2">5. Liên hệ</h2>
-                    <p>Mọi thắc mắc về chính sách bảo mật vui lòng liên hệ: <a href="mailto:support@metaldeadra.io.vn" class="text-emerald-400 underline">support@metaldeadra.io.vn</a>.</p>
+                    <h2 class="text-lg font-semibold text-white mb-2">5. Contact Us</h2>
+                    <p>If you have any questions or concerns regarding this Privacy Policy, please reach out to us at: <a href="mailto:support@metaldeadra.io.vn" class="text-emerald-400 underline">support@metaldeadra.io.vn</a>.</p>
                 </section>
             </div>
         </div>
